@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usulan Pelatihan & Pemetaan GAP ASN 2026 - SMPN 1 Karanganyar</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Tom Select CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* Header Gradient */
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    /* Stepper Indicator */
+    .stepper-wrapper {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .stepper-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background-color: #cbd5e1;
+      z-index: 1;
+    }
+    .stepper-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      cursor: pointer;
+    }
+    .step-counter {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .stepper-item.active .step-counter {
+      background: #2563eb;
+      color: white;
+      transform: scale(1.1);
+    }
+    .stepper-item.completed .step-counter {
+      background: #10b981;
+      color: white;
+    }
+    .step-name {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+    }
+    .stepper-item.active .step-name {
+      color: #1e3a8a;
+    }
+
+    /* Tom Select Fixes */
+    .ts-control {
+      border-radius: 0.5rem !important;
+      padding: 0.55rem 0.75rem !important;
+      font-size: 0.95rem !important;
+    }
+
+    /* Radio Button Cards */
+    .btn-check:checked + .btn-outline-primary {
+      background-color: #2563eb;
+      color: white;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.3 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      main.container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .print-only-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .print-only-container .card-body {
+        padding: 0 !important;
+      }
+      .print-doc-header {
+        border-bottom: 2px solid #000 !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      .print-doc-header h5 {
+        font-size: 11.5pt !important;
+        margin-bottom: 2px !important;
+      }
+      .print-doc-header h6 {
+        font-size: 10pt !important;
+        margin-bottom: 0 !important;
+      }
+      .print-section-title {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 10px 0 6px 0 !important;
+        font-size: 9.5pt !important;
+        color: #000 !important;
+      }
+      .print-section-title i {
+        display: none !important;
+      }
+      .print-identity-table {
+        width: 100% !important;
+        margin-bottom: 12px !important;
+        border: none !important;
+      }
+      .print-identity-table th,
+      .print-identity-table td {
+        border: none !important;
+        background: transparent !important;
+        padding: 2px 4px !important;
+        font-size: 9.5pt !important;
+        color: #000 !important;
+      }
+      .print-table {
+        margin-bottom: 6px !important;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #000 !important;
+        padding: 4px 6px !important;
+        font-size: 8.8pt !important;
+        color: #000 !important;
+      }
+      .print-table th {
+        background-color: #f3f4f6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-signature {
+        margin-top: 16px !important;
+        padding-top: 0 !important;
+        font-size: 9.5pt !important;
+        page-break-inside: avoid;
+      }
+      .print-signature-space {
+        height: 48px !important;
+      }
+      @page {
+        margin: 10mm 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR / HEADER -->
+  <header class="app-header py-3 shadow-sm no-print">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <div class="bg-white text-primary rounded-3 p-2 d-flex align-items-center justify-content-center shadow-sm" style="width:46px;height:46px;">
+            <i class="bi bi-mortarboard-fill fs-3"></i>
+          </div>
+          <div>
+            <h1 class="h5 fw-bold mb-0">Usulan Pelatihan & GAP Kompetensi ASN (2026)</h1>
+            <small class="opacity-75"><i class="bi bi-building me-1"></i>SMP Negeri 1 Karanganyar Kabupaten Purbalingga</small>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark rounded-pill px-3 py-2 d-none d-md-inline-flex align-items-center" id="draftStatusBadge">
+            <i class="bi bi-cloud-check-fill me-1"></i>Auto-Save Aktif
+          </span>
+          <button type="button" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3" onclick="toggleAdminModal()">
+            <i class="bi bi-shield-lock-fill me-1"></i>Rekap Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container my-4">
+    
+    <!-- STEPPER PROGRESS (3 LANGKAH RINGKAS) -->
+    <div class="stepper-wrapper no-print" id="stepperHeader">
+      <div class="stepper-item active" id="stepNav1" onclick="handleStepNavClick(1)">
+        <div class="step-counter"><i class="bi bi-person-badge-fill"></i></div>
+        <div class="step-name">1. Identitas</div>
+      </div>
+      <div class="stepper-item" id="stepNav2" onclick="handleStepNavClick(2)">
+        <div class="step-counter"><i class="bi bi-journal-bookmark-fill"></i></div>
+        <div class="step-name">2. Pelatihan & GAP</div>
+      </div>
+      <div class="stepper-item" id="stepNav3" onclick="handleStepNavClick(3)">
+        <div class="step-counter"><i class="bi bi-printer-fill"></i></div>
+        <div class="step-name">3. Simpan & Cetak</div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STEP 1: IDENTITAS PEGAWAI ASN              -->
+    <!-- ========================================== -->
+    <section id="step1" class="step-section no-print">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-3 p-md-4">
+          <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:36px;height:36px;">
+              <i class="bi bi-person-lines-fill"></i>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-0">Identitas Pegawai ASN</h5>
+              <small class="text-muted">Pilih nama dari daftar resmi lalu lengkapi data jabatan</small>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <!-- Nama Lengkap -->
+            <div class="col-md-7">
+              <label class="form-label fw-semibold"><i class="bi bi-person-check text-primary me-1"></i>Nama Lengkap Pegawai <span class="text-danger">*</span></label>
+              <select id="selectNamaPegawai" placeholder="Ketik beberapa huruf nama Anda..."></select>
+              <div id="manualNamaWrapper" class="mt-2 d-none">
+                <input type="text" class="form-control" id="inputNamaManual" placeholder="Ketik nama lengkap beserta gelar..." oninput="onFormFieldChanged()">
+              </div>
+            </div>
+
+            <!-- NIP / NI PPPK -->
+            <div class="col-md-5">
+              <label class="form-label fw-semibold"><i class="bi bi-123 text-primary me-1"></i>NIP / NI PPPK (18 Digit) <span class="text-danger">*</span></label>
+              <input type="text" inputmode="numeric" maxlength="18" class="form-control" id="inputNip" placeholder="Contoh: 198504122010011015" oninput="validateNip(this)">
+              <div id="nipFeedback" class="form-text text-muted">0 / 18 digit</div>
+            </div>
+
+            <!-- Status Kepegawaian -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold"><i class="bi bi-award text-primary me-1"></i>Status Kepegawaian <span class="text-danger">*</span></label>
+              <div class="btn-group w-100" role="group">
+                <input type="radio" class="btn-check" name="statusPegawai" id="statusPNS" value="PNS" onchange="onFormFieldChanged()">
+                <label class="btn btn-outline-primary py-2 fw-semibold" for="statusPNS">
+                  <i class="bi bi-patch-check me-1"></i>PNS
+                </label>
+
+                <input type="radio" class="btn-check" name="statusPegawai" id="statusPPPK" value="PPPK" onchange="onFormFieldChanged()">
+                <label class="btn btn-outline-primary py-2 fw-semibold" for="statusPPPK">
+                  <i class="bi bi-patch-check me-1"></i>PPPK
+                </label>
+              </div>
+            </div>
+
+            <!-- Kategori Pegawai -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold"><i class="bi bi-briefcase text-primary me-1"></i>Kategori Pegawai <span class="text-danger">*</span></label>
+              <div class="btn-group w-100" role="group">
+                <input type="radio" class="btn-check" name="kategoriPegawai" id="katGuru" value="Guru" onchange="onKategoriChange('Guru')">
+                <label class="btn btn-outline-primary py-2 fw-semibold" for="katGuru">
+                  <i class="bi bi-easel2 me-1"></i>Guru
+                </label>
+
+                <input type="radio" class="btn-check" name="kategoriPegawai" id="katKaryawan" value="Karyawan" onchange="onKategoriChange('Karyawan')">
+                <label class="btn btn-outline-primary py-2 fw-semibold" for="katKaryawan">
+                  <i class="bi bi-pc-display me-1"></i>Karyawan (TU/Tendik)
+                </label>
+              </div>
+            </div>
+
+            <!-- Nama Jabatan + Saran Cepat -->
+            <div class="col-md-7">
+              <label class="form-label fw-semibold"><i class="bi bi-person-workspace text-primary me-1"></i>Nama Jabatan <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="inputJabatan" placeholder="Ketik atau klik saran jabatan di bawah..." oninput="onFormFieldChanged()">
+              <div id="jabatanSuggestions" class="d-flex flex-wrap gap-1 mt-2"></div>
+            </div>
+
+            <!-- Unit Kerja -->
+            <div class="col-md-5">
+              <label class="form-label fw-semibold"><i class="bi bi-geo-alt text-primary me-1"></i>Unit Kerja</label>
+              <input type="text" class="form-control bg-light fw-medium" id="inputUnitKerja" value="SMP Negeri 1 Karanganyar Kabupaten Purbalingga" readonly>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-3" onclick="resetFormConfirm()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+            </button>
+            <button type="button" id="btnNextStep1" class="btn btn-primary rounded-pill px-4 fw-semibold" onclick="validateStep1AndNext()" disabled>
+              Lanjut ke Usulan Pelatihan <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 2: USULAN PELATIHAN, GAP & JALUR      -->
+    <!-- ========================================== -->
+    <section id="step2" class="step-section d-none no-print">
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:36px;height:36px;">
+                <i class="bi bi-journal-bookmark-fill"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold mb-0">Usulan Pelatihan, GAP & Jalur</h5>
+                <small class="text-muted">Minimal 1, maksimal 4 usulan pelatihan (Rumpun: Pendidikan (D))</small>
+              </div>
+            </div>
+            <span class="badge bg-primary rounded-pill fs-6" id="badgeCountPelatihan">1 / 4</span>
+          </div>
+
+          <!-- Panduan Singkat GAP -->
+          <div class="alert alert-light border d-flex flex-wrap align-items-center gap-2 py-2 px-3 mb-3 small rounded-3">
+            <span class="fw-bold text-primary"><i class="bi bi-info-circle-fill me-1"></i>Tingkat GAP:</span>
+            <span class="badge bg-secondary">0: Tidak Ada GAP</span>
+            <span class="badge bg-info text-dark">1: GAP Rendah</span>
+            <span class="badge bg-primary">2: GAP Sedang</span>
+            <span class="badge bg-warning text-dark">3: GAP Tinggi</span>
+            <span class="badge bg-danger">4: GAP Sangat Tinggi</span>
+          </div>
+
+          <!-- Container Kartu Usulan Pelatihan -->
+          <div id="pelatihanContainer"></div>
+
+          <!-- Tombol Tambah Usulan -->
+          <div class="text-center my-3" id="btnTambahWrapper">
+            <button type="button" class="btn btn-outline-primary rounded-pill px-4 fw-semibold" onclick="tambahPelatihan()">
+              <i class="bi bi-plus-circle-fill me-1"></i>Tambah Usulan Pelatihan (Maks. 4)
+            </button>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="goToStep(1)">
+              <i class="bi bi-arrow-left me-1"></i>Kembali
+            </button>
+            <button type="button" id="btnSubmitStep2" class="btn btn-success rounded-pill px-4 fw-semibold shadow-sm" onclick="validateStep2AndSubmit()" disabled>
+              <i class="bi bi-send-check-fill me-1"></i>Simpan & Lihat Bukti Cetak
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- STEP 3: BUKTI SIMPAN & CETAK FORMULIR      -->
+    <!-- ========================================== -->
+    <section id="step3" class="step-section d-none">
+      <!-- Action Bar (Tidak Ikut Tercetak) -->
+      <div class="alert alert-success border-0 shadow-sm rounded-4 d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill fs-4 text-success"></i>
+          <div>
+            <strong class="d-block">Data Berhasil Disimpan!</strong>
+            <small id="saveModeInfo">Tersimpan ke database sistem. Silakan cetak atau simpan sebagai PDF.</small>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="goToStep(2)">
+            <i class="bi bi-pencil-square me-1"></i>Edit Data
+          </button>
+          <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold shadow-sm" onclick="window.print()">
+            <i class="bi bi-printer-fill me-1"></i>Cetak / Simpan PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Kertas Dokumen Cetak -->
+      <div class="card border-0 shadow-sm rounded-4 print-only-container">
+        <div class="card-body p-3 p-md-4" id="printableArea">
+          <!-- Header Dokumen Cetak -->
+          <div class="text-center border-bottom border-2 border-dark pb-2 mb-3 print-doc-header">
+            <h5 class="fw-bold text-uppercase mb-1">FORMULIR USULAN PENGEMBANGAN KOMPETENSI & PEMETAAN GAP ASN</h5>
+            <h6 class="fw-bold mb-0">SMP NEGERI 1 KARANGANYAR KABUPATEN PURBALINGGA</h6>
+            <small class="text-muted">Tahun Input: 2026</small>
+          </div>
+
+          <!-- Bagian A: Data Pengisi -->
+          <h6 class="fw-bold text-uppercase mb-2 print-section-title"><i class="bi bi-person-vcard me-1"></i>A. Identitas Pegawai ASN</h6>
+          <table class="table table-sm table-borderless mb-3 print-identity-table">
+            <tbody>
+              <tr>
+                <td style="width: 24%;" class="fw-semibold">Nama Lengkap</td>
+                <td style="width: 2%;">:</td>
+                <td id="printNama" class="fw-bold">-</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">NIP / NI PPPK</td>
+                <td>:</td>
+                <td id="printNip">-</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Status / Kategori</td>
+                <td>:</td>
+                <td id="printStatusKategori">-</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Jabatan</td>
+                <td>:</td>
+                <td id="printJabatan">-</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Unit Kerja</td>
+                <td>:</td>
+                <td id="printUnit">SMP Negeri 1 Karanganyar Kabupaten Purbalingga</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Bagian B: Rekap Pelatihan & Tabel GAP -->
+          <h6 class="fw-bold text-uppercase mb-2 print-section-title"><i class="bi bi-list-check me-1"></i>B. Rekap Usulan Pelatihan, Jalur & Tingkat GAP Kompetensi</h6>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-2 print-table">
+              <thead class="table-light text-center align-middle">
+                <tr>
+                  <th rowspan="2" style="width: 4%;">No</th>
+                  <th rowspan="2" style="width: 35%;">Usulan Pelatihan & Jenis<br><small class="fw-normal">(Rumpun: Pendidikan (D))</small></th>
+                  <th rowspan="2" style="width: 12%;">Jalur</th>
+                  <th colspan="5" style="width: 20%;">Tingkat GAP Kompetensi<br><small class="fw-normal">(Dicentang "V")</small></th>
+                  <th rowspan="2" style="width: 29%;">Keterangan / Catatan<br><small class="fw-normal">(Temuan / Track Record / Opini Atasan)</small></th>
+                </tr>
+                <tr>
+                  <th style="width: 4%;">0</th>
+                  <th style="width: 4%;">1</th>
+                  <th style="width: 4%;">2</th>
+                  <th style="width: 4%;">3</th>
+                  <th style="width: 4%;">4</th>
+                </tr>
+              </thead>
+              <tbody id="printPelatihanBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Keterangan Skala GAP di Cetak -->
+          <div class="small text-muted mb-2" style="font-size: 8pt;">
+            <strong>Keterangan Tingkat GAP:</strong> 0 = Tidak Ada GAP | 1 = GAP Rendah | 2 = GAP Sedang | 3 = GAP Tinggi | 4 = GAP Sangat Tinggi
+          </div>
+
+          <!-- Tanda Tangan -->
+          <div class="row mt-3 text-center print-signature" style="page-break-inside: avoid;">
+            <div class="col-6">
+              <div>Mengetahui,<br>Kepala SMP Negeri 1 Karanganyar</div>
+              <div class="print-signature-space" style="height: 56px;"></div>
+              <div class="fw-bold text-decoration-underline">....................................................</div>
+              <small>NIP. ........................................</small>
+            </div>
+            <div class="col-6">
+              <div>Karanganyar, <span id="printTanggal"></span><br>Pegawai Yang Mengusulkan,</div>
+              <div class="print-signature-space" style="height: 56px;"></div>
+              <div class="fw-bold text-decoration-underline" id="printTtdNama">-</div>
+              <small>NIP/NI PPPK. <span id="printTtdNip">-</span></small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL NOTIFIKASI / KONFIRMASI CUSTOM       -->
+  <!-- ========================================== -->
+  <div class="modal fade no-print" id="customMessageModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="msgModalTitle">Informasi</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="msgModalBody"></div>
+        <div class="modal-footer border-0 pt-0" id="msgModalFooter">
+          <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL ADMIN REKAP & MONITORING             -->
+  <!-- ========================================== -->
+  <div class="modal fade no-print" id="adminModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-speedometer2 me-2"></i>Dashboard Monitoring & Rekap ASN 2026</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Login PIN -->
+          <div id="adminPinSection" class="text-center py-4">
+            <i class="bi bi-shield-lock text-primary display-4 mb-2"></i>
+            <h5 class="fw-bold">Masukkan PIN Admin</h5>
+            <p class="text-muted small">Silakan masukkan 6 digit PIN akses administrator</p>
+            <div class="d-flex justify-content-center gap-2 mt-3" style="max-width:300px;margin:auto;">
+              <input type="password" class="form-control text-center fw-bold" id="inputAdminPin" placeholder="••••••" maxlength="6" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+              <button class="btn btn-primary px-4" onclick="verifyAdminPin()">Masuk</button>
+            </div>
+          </div>
+
+          <!-- Dashboard Content -->
+          <div id="adminDashboardContent" class="d-none">
+            <div class="row g-2 mb-3 text-center">
+              <div class="col-6 col-md-3">
+                <div class="p-3 bg-primary bg-opacity-10 rounded-3 border border-primary border-opacity-25">
+                  <div class="small text-muted fw-semibold">Total Masuk</div>
+                  <div class="fs-4 fw-bold text-primary" id="statTotal">0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 bg-success bg-opacity-10 rounded-3 border border-success border-opacity-25">
+                  <div class="small text-muted fw-semibold">PNS / PPPK</div>
+                  <div class="fs-4 fw-bold text-success" id="statStatus">0 / 0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 bg-info bg-opacity-10 rounded-3 border border-info border-opacity-25">
+                  <div class="small text-muted fw-semibold">Guru / Karyawan</div>
+                  <div class="fs-4 fw-bold text-info" id="statKategori">0 / 0</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="p-3 bg-warning bg-opacity-10 rounded-3 border border-warning border-opacity-25">
+                  <div class="small text-muted fw-semibold">Belum Mengisi</div>
+                  <div class="fs-4 fw-bold text-warning" id="statBelum">34</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter & Export -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" id="filterStatus" onchange="renderAdminTable()">
+                  <option value="ALL">Semua Status</option>
+                  <option value="PNS">PNS</option>
+                  <option value="PPPK">PPPK</option>
+                </select>
+                <select class="form-select form-select-sm" id="filterKategori" onchange="renderAdminTable()">
+                  <option value="ALL">Semua Kategori</option>
+                  <option value="Guru">Guru</option>
+                  <option value="Karyawan">Karyawan</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="loadAdminData()">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
+                </button>
+                <button class="btn btn-success btn-sm rounded-pill px-3" onclick="downloadAdminCsv()">
+                  <i class="bi bi-file-earmark-excel me-1"></i>Download CSV
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabel Data Masuk -->
+            <div class="table-responsive mb-3">
+              <table class="table table-sm table-hover table-bordered align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th>No</th>
+                    <th>Nama Pegawai</th>
+                    <th>NIP / NI PPPK</th>
+                    <th>Status / Kategori</th>
+                    <th>Jabatan</th>
+                    <th>Jml Usulan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Daftar Belum Mengisi -->
+            <div class="card bg-light border-0">
+              <div class="card-body p-3">
+                <h6 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>Daftar Pegawai Belum Mengisi (<span id="countBelumText">0</span>):</h6>
+                <div id="listBelumMengisi" class="d-flex flex-wrap gap-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+  <script>
+    // =========================================================
+    // DATA MASTER RESMI PEGAWAI & DAFTAR PELATIHAN
+    // =========================================================
+    const DAFTAR_PEGAWAI = [
+      "KURNIAH, S.Pd.",
+      "MARSINAH, S.Pd.",
+      "Dra. FARIDA LESTARI",
+      "HENY SURYANI, S.Pd.",
+      "SUMARMI, S.Ag.",
+      "MISWAN, S.Pd.",
+      "MARYAM SARI NARULITA, S.Pd.",
+      "SRI WAHYUNINGSIH, S.Pd.",
+      "SRI LAMBANG, S.Pd.",
+      "RUDI GUNTORO, S.Pd.",
+      "PUJI SOLIKHATUN, S.Pd.",
+      "YULI HASTUTI, S.Pd.",
+      "EKO BUDI SUSANTO, SH.",
+      "DIAN SARI NOVIATI, S.Kom.",
+      "LILI FATMAWATI, S.Pd.",
+      "JOHARYANTI, S.Sos.",
+      "MISWAN",
+      "SUPANGAT, S.Pd.",
+      "SULASTRININGSIH, S.Pd.",
+      "UMI FADILAH, S.Pd.",
+      "AMIRUL MUSTOFA, S.Pd.",
+      "SEPTIANA CAHYASARI, S.Pd.",
+      "INDAH MARDIYANI, S.Pd.",
+      "YULI MUNINGAH, S.Pd.",
+      "AMBAR BUDI YUWONO, S.Pd.",
+      "WAHYU YOGO PRATOMO, S.Pd.",
+      "ANISA DITA RAHMAWATI, S.Pd.",
+      "RADITA PANDHADHANI, S.Pd.",
+      "DITA LUSIANA, S.Pd.",
+      "EKO PRATOMO, S.Pd.",
+      "AZIS SETYONO, S.Pd.I.",
+      "SINGGIH KHARISMA WIJAYA, S.Pd.",
+      "FITRI HENDRAWATI, S.Pd.",
+      "NURDIYANTI, S.Pd."
+    ];
+
+    const PELATIHAN_FUNGSIONAL = [
+      "Pelatihan Penyusunan Angka Kredit bagi Guru SD dan SMP",
+      "Pelatihan Penyusunan Angka Kredit bagi Guru SMA",
+      "Pelatihan Penyusunan KTI bagi Guru SD dan SMP",
+      "Pelatihan Penyusunan KTI bagi Guru SMA",
+      "Pelatihan Skrinning Penyalahgunaan NAPZA dengan Metode Assist bagi Guru Konseling",
+      "Pelatihan Guru Pembimbing Khusus",
+      "Pelatihan Pembimbing Program Induksi Bagi Guru Pemula",
+      "Pelatihan Teknis Pengembangan Kemampuan Mengajar Bagi Guru SLB Non PLB",
+      "Pelatihan Pembuatan Media Pembelajaran yang Interaktif",
+      "Pelatihan Pembuatan Video Animasi Pembelajaran",
+      "Pelatihan Pendidikan Anti Korupsi untuk Guru",
+      "Pelatihan Pembekalan Jabatan Fungsional Widyaiswara",
+      "Pelatihan Guru Penggerak",
+      "Pelatihan Penguatan Kepala Sekolah SMA, SMK & SLB Negeri",
+      "Pelatihan Penerapan Pendekatan Pengembangan Komunitas Berbasis Aset (PKBA)/Asset Based Community Development (ABCD) di Sekolah",
+      "Pelatihan Pengembangan Kompetensi Manajerial/Supervisi Kepala Sekolah",
+      "Pelatihan Penguatan Pengawas Sekolah SMA, SMK dan SLB Negeri",
+      "Pelatihan Penyusunan Daftar Usulan Penetapan Angka Kredit (DUPAK) Bagi Guru SMA, SMK dan SLB Jenjang Muda",
+      "Pelatihan Penyusunan Daftar Usulan Penetapan Angka Kredit (DUPAK) Bagi Guru SMA, SMK dan SLB Jenjang Pertama",
+      "Pelatihan Pengembangan Kemampuan Mengajar Bagi Guru SLB Non PLB",
+      "Pelatihan Fungsional Pengembangan Teknologi Pembelajaran",
+      "Pelatihan Kurikulum Merdeka (Pengembangan Kompetensi Guru Implementasi Kurikulum Prototipe)",
+      "Pengembangan Kompetensi Kepala SLB berbasis aset",
+      "Pelatihan Calon Tim Penilai Angka Kredit Jabatan Fungsional Guru",
+      "Implementasi Pembelajaran Berpusat Kepada Peserta Didik Bagi Guru",
+      "Pelatihan Manajemen Kepala Sekolah",
+      "Pelatihan Pedagogik Bagi Guru SMA Jenjang Pertama",
+      "Pelatihan Pendidikan Inklusif Bagi Guru Pembimbing Khusus",
+      "Pelatihan Pengembangan Kompetensi Bagi Kepala Sekolah",
+      "Pelatihan Pengembangan Kompetensi Bagi Pengawas Sekolah",
+      "Pelatihan Calon Tim Penilai Jabatan Fungsional Guru",
+      "Pelatihan Jabatan Fungsional Pengawas Sekolah Madya",
+      "Pelatihan Jabatan Fungsional Pengawas Sekolah Muda",
+      "Pelatihan Jabatan Fungsional Pengawas Sekolah Utama",
+      "Pelatihan Jabatan Fungsional Pengembang Teknologi Pembelajaran Pertama",
+      "Pelatihan Peningkatan Kompetensi Pedagogik dalam Penyusunan Kurikulum Operasional Satuan Pendidikan dan Modul Ajar",
+      "Pelatihan Pembekalan Pejabat Fungsional Pengembang Teknologi Pembelajaran",
+      "Pelatihan Pengembangan Model dan Media Pembelajaran",
+      "Pelatihan Penyusunan Silabus dan Administrasi Pendidikan",
+      "Pelatihan Standar Penelitian Tindakan Kelas (PTK)",
+      "Pemanfaatan Artificial Intelligence (AI) sebagai Asisten Guru dalam Peningkatan Literasi Digital",
+      "Pelatihan Pengembangan Model Pembelajaran Berbasis Artificial Intelegent",
+      "Pelatihan Pemanfaatan Artificial Intelegent untuk Media Pembelajaran",
+      "Pelatihan Strategi Pengajaran Coding untuk Guru",
+      "Pelatihan Pembelajaran Tumbuh Kembang pada Anak Berkebutuhan Khusus",
+      "Pelatihan Pembuatan Microlearning Infografik dengan Canva",
+      "Pelatihan Pemanfaatan AI dan Canva untuk Pembelajaran",
+      "Pelatihan Mendesain Pembelajaran Interaktif dengan Teknologi AI",
+      "Pelatihan Pengembangan Teaching Factory",
+      "Pelatihan Pendayagunaan TIK bagi Guru",
+      "Pelatihan Penanganan Anak Berkebutuhan Khusus bagi Guru Sekolah",
+      "Pelatihan Pembuatan Media Pembelajaran Anak Berkebutuhan Khusus"
+    ];
+
+    const PELATIHAN_TEKNIS = [
+      "Pelatihan Pengelolaan Tata Usaha Sekolah bagi Tenaga Administrasi Sekolah",
+      "Pelatnis Peningkatan Kompetensi TIK Bagi Tenaga Administrasi Sekolah",
+      "Pelatihan Teknis Pengelolaan Laboratorium sekolah",
+      "Pelatihan Fasilitator Pembelajaran Digital",
+      "Pelatihan Social Media Analytics",
+      "Pelatihan Teknis Aplikasi Perkantoran untuk Guru",
+      "Pelatihan Teknis Data Science untuk Guru dengan Aplikasi Orange Machine Learning",
+      "Pelatihan Teknis Pembuatan Materi Pelatihan Berbasis Digital",
+      "Pelatihan Teknis Teknik Informatika bagi Tenaga Pengajar dan Administrasi Sekolah",
+      "Pelatihan Pembuatan Buku",
+      "Pelatihan Penyusunan Karya Tulis Ilmiah bagi ASN",
+      "Pelatihan Penyusunan Karya Tulis Inovatif ASN",
+      "Pelatihan Analis Mutu Pendidikan",
+      "Pelatihan Pengukuran dan Evaluasi Mutu Pendidikan",
+      "Pelatihan Manajemen Mutu Pendidikan",
+      "Pelatihan Pengembangan Indikator Mutu Pendidikan",
+      "Pelatihan Dasar Dasar Analisis Data Pendidikan",
+      "Pelatihan Analisis Data Pembelajaran dengan Artifical Intelegent",
+      "Pelatihan Pengembangan Chatbot Edukatif"
+    ];
+
+    const SARAN_JABATAN = {
+      Guru: [
+        "Guru Ahli Pertama",
+        "Guru Ahli Muda",
+        "Guru Ahli Madya",
+        "Guru Ahli Utama",
+        "Kepala Sekolah"
+      ],
+      Karyawan: [
+        "Pengolah Data dan Informasi",
+        "Pengadministrasi Perkantoran",
+        "Penata Layanan Operasional",
+        "Operator Layanan Operasional",
+        "Pranata Laboratorium Pendidikan",
+        "Pustakawan"
+      ]
+    };
+
+    const STORAGE_KEY = 'smpn1_karanganyar_usulan_2026_v4';
+    const LOCAL_DB_KEY = 'smpn1_karanganyar_db_submissions_2026';
+
+    let pelatihanItems = [
+      { id: 1, jenis: 'Pengembangan Kompetensi bagi Jabatan Fungsional', rumpun: 'Pendidikan (D)', nama: '', jalur: 'Klasikal', gap: '2', keterangan: '' }
+    ];
+    let tomSelectNama = null;
+    let tomSelectPelatihan = {};
+    let adminSubmissionsCache = [];
+    let isFormSaved = false;
+
+    // =========================================================
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initNamaDropdown();
+      loadDraft();
+      updateActionButtonsState();
+    });
+
+    function onFormFieldChanged() {
+      saveDraft();
+      updateActionButtonsState();
+    }
+
+    function isStep1Complete() {
+      const data = getFormData();
+      return Boolean(
+        data.nama &&
+        data.nip.length === 18 &&
+        data.status &&
+        data.kategori &&
+        data.jabatan
+      );
+    }
+
+    function isStep2Complete() {
+      const validItems = pelatihanItems.filter(p => p.nama && p.nama.trim() !== '');
+      if (validItems.length === 0) return false;
+      const allCardsFilled = pelatihanItems.every(p => 
+        p.nama && p.nama.trim() !== '' && 
+        p.jalur && 
+        p.gap !== '' && 
+        p.keterangan && p.keterangan.trim() !== ''
+      );
+      return allCardsFilled;
+    }
+
+    function updateActionButtonsState() {
+      const btnStep1 = document.getElementById('btnNextStep1');
+      if (btnStep1) {
+        btnStep1.disabled = !isStep1Complete();
+      }
+      const btnStep2 = document.getElementById('btnSubmitStep2');
+      if (btnStep2) {
+        btnStep2.disabled = !(isStep1Complete() && isStep2Complete());
+      }
+    }
+
+    function initNamaDropdown() {
+      const selectEl = document.getElementById('selectNamaPegawai');
+      selectEl.innerHTML = '<option value="">-- Pilih Nama Pegawai --</option>';
+      
+      DAFTAR_PEGAWAI.forEach((nama, idx) => {
+        const opt = document.createElement('option');
+        opt.value = nama;
+        // Memperjelas perbedaan MISWAN, S.Pd. dan MISWAN
+        if (nama === 'MISWAN') {
+          opt.textContent = 'MISWAN (Tanpa Gelar)';
+        } else {
+          opt.textContent = nama;
+        }
+        selectEl.appendChild(opt);
+      });
+
+      const optLain = document.createElement('option');
+      optLain.value = '__LAINNYA__';
+      optLain.textContent = '-- Lainnya (Ketik Nama Manual) --';
+      selectEl.appendChild(optLain);
+
+      tomSelectNama = new TomSelect('#selectNamaPegawai', {
+        create: false,
+        sortField: false,
+        onChange: function(val) {
+          const manualWrap = document.getElementById('manualNamaWrapper');
+          if (val === '__LAINNYA__') {
+            manualWrap.classList.remove('d-none');
+            document.getElementById('inputNamaManual').focus();
+          } else {
+            manualWrap.classList.add('d-none');
+          }
+          onFormFieldChanged();
+        }
+      });
+    }
+
+    function validateNip(input) {
+      input.value = input.value.replace(/\D/g, '').slice(0, 18);
+      const len = input.value.length;
+      const fb = document.getElementById('nipFeedback');
+      if (len === 18) {
+        fb.className = 'form-text text-success fw-semibold';
+        fb.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>18 / 18 digit (Valid)';
+      } else {
+        fb.className = 'form-text text-warning fw-semibold';
+        fb.innerHTML = `<i class="bi bi-exclamation-circle me-1"></i>${len} / 18 digit (Harus 18 angka)`;
+      }
+      onFormFieldChanged();
+    }
+
+    function onKategoriChange(kategori) {
+      updateJabatanSuggestions(kategori);
+      onFormFieldChanged();
+    }
+
+    function updateJabatanSuggestions(kategori) {
+      const container = document.getElementById('jabatanSuggestions');
+      container.innerHTML = '';
+      const list = SARAN_JABATAN[kategori] || [];
+      list.forEach(jab => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm btn-outline-secondary rounded-pill py-0 px-2';
+        btn.style.fontSize = '0.75rem';
+        btn.textContent = '+ ' + jab;
+        btn.onclick = () => {
+          document.getElementById('inputJabatan').value = jab;
+          onFormFieldChanged();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // STEP 2: MANAJEMEN USULAN PELATIHAN, GAP & JALUR
+    // =========================================================
+    function tambahPelatihan() {
+      if (pelatihanItems.length >= 4) return;
+      pelatihanItems.push({
+        id: Date.now(),
+        jenis: 'Pengembangan Kompetensi bagi Jabatan Fungsional',
+        rumpun: 'Pendidikan (D)',
+        nama: '',
+        jalur: 'Klasikal',
+        gap: '2',
+        keterangan: ''
+      });
+      renderPelatihanCards();
+      onFormFieldChanged();
+    }
+
+    function hapusPelatihan(index) {
+      if (pelatihanItems.length <= 1) return;
+      pelatihanItems.splice(index, 1);
+      renderPelatihanCards();
+      onFormFieldChanged();
+    }
+
+    function onJenisChange(index, newJenis) {
+      pelatihanItems[index].jenis = newJenis;
+      pelatihanItems[index].nama = '';
+      renderPelatihanCards();
+      onFormFieldChanged();
+    }
+
+    function setGapValue(index, val) {
+      pelatihanItems[index].gap = String(val);
+      onFormFieldChanged();
+    }
+
+    function setJalurValue(index, val) {
+      pelatihanItems[index].jalur = val;
+      onFormFieldChanged();
+    }
+
+    function toggleCatatanTag(index, tagText) {
+      const inputEl = document.getElementById(`ketPelatihan_${index}`);
+      let current = inputEl.value.trim();
+      const prefix = `[${tagText}]`;
+      if (current.includes(prefix)) {
+        current = current.replace(prefix, '').replace(/\s{2,}/g, ' ').trim();
+      } else {
+        current = current ? `${prefix} ${current}` : `${prefix} `;
+      }
+      inputEl.value = current;
+      pelatihanItems[index].keterangan = current;
+      inputEl.focus();
+      onFormFieldChanged();
+    }
+
+    function applySumberDropdown(index, selectEl) {
+      if (!selectEl.value) return;
+      toggleCatatanTag(index, selectEl.value);
+      selectEl.value = '';
+    }
+
+    function insertContohCatatan(index, contohText) {
+      const inputEl = document.getElementById(`ketPelatihan_${index}`);
+      let current = inputEl.value.trim();
+      const tagMatch = current.match(/^\[(Temuan|Track Record|Opini Atasan)\]/);
+      if (tagMatch) {
+        current = `${tagMatch[0]} ${contohText}`;
+      } else {
+        current = contohText;
+      }
+      inputEl.value = current;
+      pelatihanItems[index].keterangan = current;
+      inputEl.focus();
+      onFormFieldChanged();
+    }
+
+    function updateKeteranganValue(index, val) {
+      pelatihanItems[index].keterangan = val;
+      onFormFieldChanged();
+    }
+
+    function renderPelatihanCards() {
+      const container = document.getElementById('pelatihanContainer');
+      Object.values(tomSelectPelatihan).forEach(ts => { if (ts) ts.destroy(); });
+      tomSelectPelatihan = {};
+      container.innerHTML = '';
+
+      const gapDescriptions = [
+        { val: '0', label: '0', desc: 'Tidak Ada GAP', color: 'outline-secondary' },
+        { val: '1', label: '1', desc: 'GAP Rendah', color: 'outline-info' },
+        { val: '2', label: '2', desc: 'GAP Sedang', color: 'outline-primary' },
+        { val: '3', label: '3', desc: 'GAP Tinggi', color: 'outline-warning' },
+        { val: '4', label: '4', desc: 'GAP Sangat Tinggi', color: 'outline-danger' }
+      ];
+
+      pelatihanItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'card border-primary border-opacity-25 bg-light bg-opacity-50 mb-3 shadow-sm rounded-3';
+        card.innerHTML = `
+          <div class="card-body p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="badge bg-primary rounded-pill px-3 py-2"><i class="bi bi-bookmark-star-fill me-1"></i>Usulan #${index + 1}</span>
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                  <i class="bi bi-tag-fill me-1"></i>Rumpun: Pendidikan (D)
+                </span>
+              </div>
+              ${pelatihanItems.length > 1 ? `
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" onclick="hapusPelatihan(${index})">
+                  <i class="bi bi-trash3"></i> Hapus
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="row g-3">
+              <!-- Jenis Pelatihan -->
+              <div class="col-md-5">
+                <label class="form-label fw-semibold small mb-1"><i class="bi bi-layers text-primary me-1"></i>Jenis Pelatihan</label>
+                <select class="form-select" id="jenisPelatihan_${index}" onchange="onJenisChange(${index}, this.value)">
+                  <option value="Pengembangan Kompetensi bagi Jabatan Fungsional" ${item.jenis === 'Pengembangan Kompetensi bagi Jabatan Fungsional' ? 'selected' : ''}>
+                    Pengembangan Kompetensi Jabatan Fungsional
+                  </option>
+                  <option value="Pengembangan Kompetensi Teknis" ${item.jenis === 'Pengembangan Kompetensi Teknis' ? 'selected' : ''}>
+                    Pengembangan Kompetensi Teknis
+                  </option>
+                </select>
+              </div>
+
+              <!-- Nama Usulan Pelatihan -->
+              <div class="col-md-7">
+                <label class="form-label fw-semibold small mb-1"><i class="bi bi-search text-primary me-1"></i>Nama Usulan Pelatihan <span class="text-danger">*</span></label>
+                <select id="selectPelatihan_${index}" placeholder="Ketik kata kunci pelatihan..."></select>
+              </div>
+
+              <!-- Tingkat GAP Kompetensi (0 - 4) -->
+              <div class="col-md-7">
+                <label class="form-label fw-semibold small mb-1"><i class="bi bi-bar-chart-steps text-primary me-1"></i>Tingkat GAP Kompetensi (Centang "V" di Cetak) <span class="text-danger">*</span></label>
+                <div class="row g-1">
+                  ${gapDescriptions.map(g => `
+                    <div class="col">
+                      <input type="radio" class="btn-check" name="gapRadio_${index}" id="gap_${index}_${g.val}" value="${g.val}" 
+                        ${String(item.gap) === g.val ? 'checked' : ''} onchange="setGapValue(${index}, '${g.val}')">
+                      <label class="btn btn-${g.color} w-100 py-1 px-1 d-flex flex-column align-items-center justify-content-center h-100" for="gap_${index}_${g.val}">
+                        <span class="fw-bold fs-6">${g.label}</span>
+                        <span style="font-size: 0.65rem; line-height: 1.1;" class="text-center">${g.desc}</span>
+                      </label>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Pilihan Jalur -->
+              <div class="col-md-5">
+                <label class="form-label fw-semibold small mb-1"><i class="bi bi-signpost-split text-primary me-1"></i>Jalur Pelatihan <span class="text-danger">*</span></label>
+                <div class="btn-group w-100" role="group">
+                  <input type="radio" class="btn-check" name="jalurRadio_${index}" id="jalurKlasikal_${index}" value="Klasikal" 
+                    ${item.jalur === 'Klasikal' ? 'checked' : ''} onchange="setJalurValue(${index}, 'Klasikal')">
+                  <label class="btn btn-outline-primary py-2" for="jalurKlasikal_${index}">
+                    <i class="bi bi-building me-1"></i>Klasikal
+                  </label>
+
+                  <input type="radio" class="btn-check" name="jalurRadio_${index}" id="jalurNonKlasikal_${index}" value="Non Klasikal" 
+                    ${item.jalur === 'Non Klasikal' ? 'checked' : ''} onchange="setJalurValue(${index}, 'Non Klasikal')">
+                  <label class="btn btn-outline-primary py-2" for="jalurNonKlasikal_${index}">
+                    <i class="bi bi-laptop me-1"></i>Non Klasikal
+                  </label>
+                </div>
+              </div>
+
+              <!-- Keterangan / Catatan Identifikasi -->
+              <div class="col-12">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
+                  <label class="form-label fw-semibold small mb-0">
+                    <i class="bi bi-chat-square-text text-primary me-1"></i>Keterangan / Catatan Hasil Identifikasi <span class="text-danger">*</span>
+                  </label>
+                  <div class="d-flex flex-wrap align-items-center gap-1">
+                    <span class="text-muted" style="font-size: 0.72rem;">Sumber Identifikasi:</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 rounded-pill" style="font-size: 0.75rem;" onclick="toggleCatatanTag(${index}, 'Temuan')">
+                      <i class="bi bi-check2-circle me-1"></i>Temuan
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 rounded-pill" style="font-size: 0.75rem;" onclick="toggleCatatanTag(${index}, 'Track Record')">
+                      <i class="bi bi-check2-circle me-1"></i>Track Record
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 rounded-pill" style="font-size: 0.75rem;" onclick="toggleCatatanTag(${index}, 'Opini Atasan')">
+                      <i class="bi bi-check2-circle me-1"></i>Opini Atasan
+                    </button>
+                  </div>
+                </div>
+                <div class="form-text text-muted mt-0 mb-1" style="font-size: 0.76rem;">
+                  <i class="bi bi-info-circle me-1"></i>Wajib diisi. Jelaskan alasan kebutuhan pelatihan berdasarkan temuan kinerja, rekam jejak (track record), atau rekomendasi atasan.
+                </div>
+                <div class="input-group input-group-sm">
+                  <select class="form-select" style="max-width: 175px;" onchange="applySumberDropdown(${index}, this)">
+                    <option value="">-- Pilih Sumber --</option>
+                    <option value="Temuan">Temuan</option>
+                    <option value="Track Record">Track Record</option>
+                    <option value="Opini Atasan">Opini Atasan</option>
+                  </select>
+                  <input type="text" class="form-control" id="ketPelatihan_${index}" required
+                    placeholder="Contoh: [Track Record] Perlu meningkatkan pemanfaatan media digital dalam pembelajaran..." 
+                    value="${(item.keterangan || '').replace(/"/g, '&quot;')}" 
+                    oninput="updateKeteranganValue(${index}, this.value)">
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-1 mt-1">
+                  <span class="text-muted" style="font-size: 0.72rem;">Contoh cepat:</span>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 rounded-pill" style="font-size: 0.72rem;" onclick="insertContohCatatan(${index}, 'Perlu meningkatkan kompetensi teknis sesuai tuntutan tugas jabatan.')">
+                    + Perlu meningkatkan kompetensi teknis...
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 rounded-pill" style="font-size: 0.72rem;" onclick="insertContohCatatan(${index}, 'Perlu meningkatkan pemanfaatan teknologi informasi dalam pelaksanaan tugas.')">
+                    + Perlu meningkatkan pemanfaatan TI...
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+
+        // Inisialisasi TomSelect Pelatihan
+        const selEl = document.getElementById(`selectPelatihan_${index}`);
+        const opsiList = item.jenis === 'Pengembangan Kompetensi Teknis' ? PELATIHAN_TEKNIS : PELATIHAN_FUNGSIONAL;
+        selEl.innerHTML = '<option value="">-- Pilih Nama Pelatihan --</option>';
+        opsiList.forEach(namaPel => {
+          const opt = document.createElement('option');
+          opt.value = namaPel;
+          opt.textContent = namaPel;
+          if (item.nama === namaPel) opt.selected = true;
+          selEl.appendChild(opt);
+        });
+
+        tomSelectPelatihan[index] = new TomSelect(`#selectPelatihan_${index}`, {
+          create: false,
+          onChange: function(val) {
+            pelatihanItems[index].nama = val;
+            onFormFieldChanged();
+          }
+        });
+      });
+
+      document.getElementById('badgeCountPelatihan').textContent = `${pelatihanItems.length} / 4`;
+      document.getElementById('btnTambahWrapper').style.display = pelatihanItems.length >= 4 ? 'none' : 'block';
+      updateActionButtonsState();
+    }
+
+    // =========================================================
+    // NAVIGASI STEP & VALIDASI
+    // =========================================================
+    function handleStepNavClick(targetStep) {
+      if (targetStep === 1) {
+        goToStep(1);
+        return;
+      }
+      if (targetStep === 2) {
+        validateStep1AndNext();
+        return;
+      }
+      if (targetStep === 3) {
+        if (!isFormSaved) {
+          showModal('Belum Disimpan', 'Silakan lengkapi Identitas dan Usulan Pelatihan, lalu tekan tombol <strong>Simpan & Lihat Bukti Cetak</strong> terlebih dahulu.');
+          return;
+        }
+        goToStep(3);
+      }
+    }
+
+    function goToStep(stepNum) {
+      document.querySelectorAll('.step-section').forEach(sec => sec.classList.add('d-none'));
+      document.getElementById(`step${stepNum}`).classList.remove('d-none');
+
+      for (let i = 1; i <= 3; i++) {
+        const nav = document.getElementById(`stepNav${i}`);
+        nav.classList.remove('active', 'completed');
+        if (i < stepNum) nav.classList.add('completed');
+        if (i === stepNum) nav.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getFormData() {
+      const namaSel = tomSelectNama ? tomSelectNama.getValue() : '';
+      const nama = namaSel === '__LAINNYA__' 
+        ? document.getElementById('inputNamaManual').value.trim() 
+        : namaSel;
+      const nip = document.getElementById('inputNip').value.trim();
+      const statusEl = document.querySelector('input[name="statusPegawai"]:checked');
+      const katEl = document.querySelector('input[name="kategoriPegawai"]:checked');
+      const jabatan = document.getElementById('inputJabatan').value.trim();
+      const unitKerja = document.getElementById('inputUnitKerja').value;
+
+      return {
+        nama,
+        nip,
+        status: statusEl ? statusEl.value : '',
+        kategori: katEl ? katEl.value : '',
+        jabatan,
+        unitKerja,
+        pelatihan: pelatihanItems.map(p => ({
+          jenis: p.jenis,
+          rumpun: 'Pendidikan (D)',
+          nama: p.nama,
+          jalur: p.jalur,
+          gap: p.gap,
+          keterangan: p.keterangan
+        }))
+      };
+    }
+
+    function validateStep1AndNext() {
+      const data = getFormData();
+      if (!data.nama) {
+        showModal('Perhatian', 'Silakan pilih atau isi <strong>Nama Lengkap Pegawai</strong> terlebih dahulu.');
+        return;
+      }
+      if (data.nip.length !== 18) {
+        showModal('NIP / NI PPPK Belum Lengkap', 'Pastikan <strong>NIP / NI PPPK</strong> berjumlah tepat <strong>18 digit angka</strong> tanpa spasi.');
+        return;
+      }
+      if (!data.status) {
+        showModal('Perhatian', 'Silakan pilih <strong>Status Kepegawaian (PNS / PPPK)</strong>.');
+        return;
+      }
+      if (!data.kategori) {
+        showModal('Perhatian', 'Silakan pilih <strong>Kategori Pegawai (Guru / Karyawan)</strong>.');
+        return;
+      }
+      if (!data.jabatan) {
+        showModal('Perhatian', 'Silakan isi <strong>Nama Jabatan</strong> Anda.');
+        return;
+      }
+      goToStep(2);
+    }
+
+    function validateStep2AndSubmit() {
+      if (!isStep1Complete()) {
+        showModal('Identitas Belum Lengkap', 'Silakan lengkapi seluruh data pada <strong>Langkah 1 (Identitas)</strong> terlebih dahulu.');
+        goToStep(1);
+        return;
+      }
+
+      const data = getFormData();
+      const hasEmptySlot = data.pelatihan.some(p => !p.nama || p.nama.trim() === '');
+      if (hasEmptySlot) {
+        showModal('Usulan Pelatihan Belum Dipilih', 'Pastikan setiap blok <strong>Usulan Pelatihan</strong> yang ditambahkan sudah dipilih nama pelatihannya (atau hapus blok usulan yang tidak terpakai).');
+        return;
+      }
+
+      for (let i = 0; i < data.pelatihan.length; i++) {
+        if (!data.pelatihan[i].jalur) {
+          showModal('Jalur Belum Dipilih', `Silakan pilih jalur (Klasikal / Non Klasikal) untuk Usulan #${i + 1}.`);
+          return;
+        }
+        if (data.pelatihan[i].gap === '') {
+          showModal('GAP Belum Dipilih', `Silakan pilih Tingkat GAP (0 - 4) untuk Usulan #${i + 1}.`);
+          return;
+        }
+        if (!data.pelatihan[i].keterangan || data.pelatihan[i].keterangan.trim() === '') {
+          showModal('Keterangan Wajib Diisi', `Silakan isi <strong>Keterangan / Catatan Hasil Identifikasi</strong> untuk Usulan #${i + 1} terlebih dahulu.`);
+          return;
+        }
+      }
+
+      // Jalankan penyimpanan ke Google Sheets (jika di GAS) atau penyimpanan lokal
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        showLoadingModal('Memeriksa data pegawai...');
+        google.script.run
+          .withSuccessHandler(res => {
+            hideModal();
+            if (res && res.exists) {
+              showConfirmOverwriteModal(data);
+            } else {
+              executeSaveToGas(data, false);
+            }
+          })
+          .withFailureHandler(err => {
+            hideModal();
+            showModal('Gagal Terhubung', 'Terjadi kesalahan saat memeriksa data: ' + err.message);
+          })
+          .checkExistingPegawai(data.nama);
+      } else {
+        const existingLocal = getLocalSubmissions().find(x => x.nama === data.nama);
+        if (existingLocal) {
+          showConfirmOverwriteModal(data);
+        } else {
+          executeSaveLocal(data);
+        }
+      }
+    }
+
+    function showConfirmOverwriteModal(data) {
+      const titleEl = document.getElementById('msgModalTitle');
+      const bodyEl = document.getElementById('msgModalBody');
+      const footerEl = document.getElementById('msgModalFooter');
+
+      titleEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Data Sudah Tercatat';
+      bodyEl.innerHTML = `Data atas nama <strong>${data.nama}</strong> sudah tercatat sebelumnya.<br><br>Apakah Anda ingin <strong>memperbarui (timpa)</strong> data lama dengan isian terbaru ini?`;
+      footerEl.innerHTML = `
+        <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary rounded-pill px-4" id="btnConfirmOverwrite">Ya, Perbarui Data</button>
+      `;
+
+      const modal = new bootstrap.Modal(document.getElementById('customMessageModal'));
+      modal.show();
+
+      document.getElementById('btnConfirmOverwrite').onclick = () => {
+        modal.hide();
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          executeSaveToGas(data, true);
+        } else {
+          executeSaveLocal(data);
+        }
+      };
+    }
+
+    function executeSaveToGas(data, overwrite) {
+      showLoadingModal('Menyimpan data ke Google Sheets...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideModal();
+          if (res.status === 'SUCCESS') {
+            isFormSaved = true;
+            // Simpan juga salinan lokal sebagai cadangan instan
+            saveToLocalCache(data, res.timestamp);
+            document.getElementById('saveModeInfo').textContent = `Tersimpan di Google Sheets pada ${res.timestamp}.`;
+            populatePrintPreview(data);
+            goToStep(3);
+            loadAdminData();
+          } else {
+            showModal('Gagal Menyimpan', res.message || 'Terjadi kesalahan.');
+          }
+        })
+        .withFailureHandler(err => {
+          hideModal();
+          showModal('Error', err.message);
+        })
+        .saveUsulanData(data, overwrite);
+    }
+
+    function saveToLocalCache(data, timestampStr) {
+      const list = getLocalSubmissions();
+      const record = { ...data, timestamp: timestampStr || new Date().toLocaleString('id-ID') };
+      const idx = list.findIndex(x => x.nama === data.nama);
+      if (idx !== -1) {
+        list[idx] = record;
+      } else {
+        list.push(record);
+      }
+      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(list));
+      adminSubmissionsCache = list;
+    }
+
+    function executeSaveLocal(data) {
+      const now = new Date().toLocaleString('id-ID');
+      isFormSaved = true;
+      saveToLocalCache(data, now);
+      document.getElementById('saveModeInfo').textContent = `Data tersimpan pada ${now}.`;
+      populatePrintPreview(data);
+      goToStep(3);
+      renderAdminTable();
+    }
+
+    // =========================================================
+    // POPULATE HALAMAN BUKTI SIMPAN & CETAK A4
+    // =========================================================
+    function populatePrintPreview(data) {
+      document.getElementById('printNama').textContent = data.nama;
+      document.getElementById('printNip').textContent = data.nip;
+      document.getElementById('printStatusKategori').textContent = `${data.status} / ${data.kategori}`;
+      document.getElementById('printJabatan').textContent = data.jabatan;
+      document.getElementById('printUnit').textContent = data.unitKerja;
+
+      document.getElementById('printTtdNama').textContent = data.nama;
+      document.getElementById('printTtdNip').textContent = data.nip;
+
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const d = new Date();
+      document.getElementById('printTanggal').textContent = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+
+      const tbody = document.getElementById('printPelatihanBody');
+      tbody.innerHTML = '';
+
+      for (let i = 0; i < 4; i++) {
+        const p = data.pelatihan[i];
+        const tr = document.createElement('tr');
+        if (p) {
+          const gapVal = String(p.gap);
+          tr.innerHTML = `
+            <td class="text-center fw-bold">${i + 1}</td>
+            <td>
+              <div class="fw-bold">${p.nama}</div>
+              <small class="text-muted">${p.jenis} | Rumpun: Pendidikan (D)</small>
+            </td>
+            <td class="text-center fw-semibold">${p.jalur || '-'}</td>
+            <td class="text-center fw-bold fs-6">${gapVal === '0' ? 'V' : ''}</td>
+            <td class="text-center fw-bold fs-6">${gapVal === '1' ? 'V' : ''}</td>
+            <td class="text-center fw-bold fs-6">${gapVal === '2' ? 'V' : ''}</td>
+            <td class="text-center fw-bold fs-6">${gapVal === '3' ? 'V' : ''}</td>
+            <td class="text-center fw-bold fs-6">${gapVal === '4' ? 'V' : ''}</td>
+            <td>${p.keterangan || '-'}</td>
+          `;
+        } else {
+          tr.innerHTML = `
+            <td class="text-center text-muted">${i + 1}</td>
+            <td class="text-muted">....</td>
+            <td class="text-center text-muted">-</td>
+            <td></td><td></td><td></td><td></td><td></td>
+            <td class="text-muted">-</td>
+          `;
+        }
+        tbody.appendChild(tr);
+      }
+    }
+
+    // =========================================================
+    // AUTO-SAVE DRAFT LOCALSTORAGE
+    // =========================================================
+    function saveDraft() {
+      const namaSel = tomSelectNama ? tomSelectNama.getValue() : '';
+      const statusEl = document.querySelector('input[name="statusPegawai"]:checked');
+      const katEl = document.querySelector('input[name="kategoriPegawai"]:checked');
+
+      const draft = {
+        namaSelect: namaSel,
+        namaManual: document.getElementById('inputNamaManual').value,
+        nip: document.getElementById('inputNip').value,
+        status: statusEl ? statusEl.value : '',
+        kategori: katEl ? katEl.value : '',
+        jabatan: document.getElementById('inputJabatan').value,
+        pelatihan: pelatihanItems
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    }
+
+    function loadDraft() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          if (data.namaSelect && tomSelectNama) {
+            tomSelectNama.setValue(data.namaSelect);
+            if (data.namaSelect === '__LAINNYA__') {
+              document.getElementById('inputNamaManual').value = data.namaManual || '';
+            }
+          }
+          if (data.nip) {
+            document.getElementById('inputNip').value = data.nip;
+            validateNip(document.getElementById('inputNip'));
+          }
+          if (data.status) {
+            const el = document.querySelector(`input[name="statusPegawai"][value="${data.status}"]`);
+            if (el) el.checked = true;
+          }
+          if (data.kategori) {
+            const el = document.querySelector(`input[name="kategoriPegawai"][value="${data.kategori}"]`);
+            if (el) el.checked = true;
+            updateJabatanSuggestions(data.kategori);
+          }
+          if (data.jabatan) document.getElementById('inputJabatan').value = data.jabatan;
+
+          if (data.pelatihan && Array.isArray(data.pelatihan) && data.pelatihan.length > 0) {
+            pelatihanItems = data.pelatihan.map((item, idx) => ({
+              id: idx + 1,
+              jenis: item.jenis || 'Pengembangan Kompetensi bagi Jabatan Fungsional',
+              rumpun: 'Pendidikan (D)',
+              nama: item.nama || '',
+              jalur: item.jalur || 'Klasikal',
+              gap: item.gap !== undefined ? String(item.gap) : '2',
+              keterangan: item.keterangan || ''
+            }));
+          }
+        } catch (e) {
+          console.error('Gagal memuat draft:', e);
+        }
+      }
+      renderPelatihanCards();
+    }
+
+    function resetFormConfirm() {
+      const titleEl = document.getElementById('msgModalTitle');
+      const bodyEl = document.getElementById('msgModalBody');
+      const footerEl = document.getElementById('msgModalFooter');
+
+      titleEl.innerHTML = 'Reset Formulir?';
+      bodyEl.innerHTML = 'Semua isian sementara di browser akan dikosongkan.';
+      footerEl.innerHTML = `
+        <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-danger rounded-pill px-4" id="btnDoReset">Ya, Kosongkan</button>
+      `;
+      const modal = new bootstrap.Modal(document.getElementById('customMessageModal'));
+      modal.show();
+      document.getElementById('btnDoReset').onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      };
+    }
+
+    // =========================================================
+    // ADMIN DASHBOARD & MODAL KODE GAS
+    // =========================================================
+    function getLocalSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function toggleAdminModal() {
+      const isUnlocked = !document.getElementById('adminDashboardContent').classList.contains('d-none');
+      if (isUnlocked) {
+        loadAdminData();
+      }
+      const modal = new bootstrap.Modal(document.getElementById('adminModal'));
+      modal.show();
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('inputAdminPin').value;
+      if (pin === '123456') {
+        document.getElementById('inputAdminPin').value = '';
+        document.getElementById('adminPinSection').classList.add('d-none');
+        document.getElementById('adminDashboardContent').classList.remove('d-none');
+        loadAdminData();
+      } else {
+        showModal('PIN Salah', 'PIN Admin yang Anda masukkan tidak sesuai.');
+      }
+    }
+
+    function loadAdminData() {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        const tbody = document.getElementById('adminTableBody');
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Memuat data rekap terbaru...</td></tr>';
+        }
+        google.script.run
+          .withSuccessHandler(list => {
+            adminSubmissionsCache = Array.isArray(list) ? list : [];
+            renderAdminTable();
+          })
+          .withFailureHandler(err => {
+            console.error('Gagal mengambil rekap GAS:', err);
+            adminSubmissionsCache = getLocalSubmissions();
+            renderAdminTable();
+          })
+          .getAllSubmissions();
+      } else {
+        adminSubmissionsCache = getLocalSubmissions();
+        renderAdminTable();
+      }
+    }
+
+    function renderAdminTable() {
+      const statusFilter = document.getElementById('filterStatus').value;
+      const katFilter = document.getElementById('filterKategori').value;
+
+      const total = adminSubmissionsCache.length;
+      const pns = adminSubmissionsCache.filter(x => x.status === 'PNS').length;
+      const pppk = adminSubmissionsCache.filter(x => x.status === 'PPPK').length;
+      const guru = adminSubmissionsCache.filter(x => x.kategori === 'Guru').length;
+      const karyawan = adminSubmissionsCache.filter(x => x.kategori === 'Karyawan').length;
+
+      const sudahSet = new Set(adminSubmissionsCache.map(x => x.nama));
+      const belumList = DAFTAR_PEGAWAI.filter(n => !sudahSet.has(n));
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statStatus').textContent = `${pns} / ${pppk}`;
+      document.getElementById('statKategori').textContent = `${guru} / ${karyawan}`;
+      document.getElementById('statBelum').textContent = belumList.length;
+      document.getElementById('countBelumText').textContent = belumList.length;
+
+      const belumContainer = document.getElementById('listBelumMengisi');
+      belumContainer.innerHTML = belumList.length === 0
+        ? '<span class="badge bg-success">Semua pegawai sudah mengisi!</span>'
+        : belumList.map(n => `<span class="badge bg-white text-dark border">${n}</span>`).join('');
+
+      const filtered = adminSubmissionsCache.filter(item => {
+        const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
+        const matchKat = katFilter === 'ALL' || item.kategori === katFilter;
+        return matchStatus && matchKat;
+      });
+
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3">Belum ada data masuk.</td></tr>';
+        return;
+      }
+      filtered.forEach((item) => {
+        const originalIdx = adminSubmissionsCache.indexOf(item);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="text-center">${originalIdx + 1}</td>
+          <td class="fw-semibold">${item.nama}</td>
+          <td>${item.nip}</td>
+          <td>${item.status} / ${item.kategori}</td>
+          <td>${item.jabatan}</td>
+          <td class="text-center"><span class="badge bg-primary">${item.pelatihan.length} Usulan</span></td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-primary py-0 px-2" onclick="reprintFromAdmin(${originalIdx})">
+              <i class="bi bi-printer"></i> Cetak
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function reprintFromAdmin(idx) {
+      const item = adminSubmissionsCache[idx];
+      if (!item) return;
+      const modalEl = document.getElementById('adminModal');
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+
+      populatePrintPreview(item);
+      goToStep(3);
+    }
+
+    function downloadAdminCsv() {
+      if (adminSubmissionsCache.length === 0) {
+        showModal('Data Kosong', 'Belum ada data untuk diunduh.');
+        return;
+      }
+      let csv = 'Timestamp,Nama Pegawai,NIP,Status,Kategori,Jabatan,Pelatihan 1,Jalur 1,GAP 1,Keterangan 1,Pelatihan 2,Jalur 2,GAP 2,Keterangan 2,Pelatihan 3,Jalur 3,GAP 3,Keterangan 3,Pelatihan 4,Jalur 4,GAP 4,Keterangan 4\n';
+      adminSubmissionsCache.forEach(r => {
+        const cols = [
+          `"${r.timestamp || ''}"`,
+          `"${r.nama}"`,
+          `"${r.nip}"`,
+          `"${r.status}"`,
+          `"${r.kategori}"`,
+          `"${r.jabatan}"`
+        ];
+        for (let i = 0; i < 4; i++) {
+          const p = r.pelatihan[i] || {};
+          cols.push(
+            `"${(p.nama || '').replace(/"/g, '""')}"`,
+            `"${p.jalur || ''}"`,
+            `"${p.gap || ''}"`,
+            `"${(p.keterangan || '').replace(/"/g, '""')}"`
+          );
+        }
+        csv += cols.join(',') + '\n';
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_Usulan_Pelatihan_ASN_2026_SMPN1Karanganyar.csv';
+      a.click();
+    }
+
+    // =========================================================
+    // HELPER MODAL
+    // =========================================================
+    let activeMessageModal = null;
+    function showModal(title, htmlMsg) {
+      document.getElementById('msgModalTitle').innerHTML = title;
+      document.getElementById('msgModalBody').innerHTML = htmlMsg;
+      document.getElementById('msgModalFooter').innerHTML = '<button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">OK</button>';
+      activeMessageModal = new bootstrap.Modal(document.getElementById('customMessageModal'));
+      activeMessageModal.show();
+    }
+
+    function showLoadingModal(text) {
+      document.getElementById('msgModalTitle').innerHTML = 'Mohon Tunggu...';
+      document.getElementById('msgModalBody').innerHTML = `<div class="d-flex align-items-center gap-3"><div class="spinner-border text-primary"></div><span>${text}</span></div>`;
+      document.getElementById('msgModalFooter').innerHTML = '';
+      activeMessageModal = new bootstrap.Modal(document.getElementById('customMessageModal'), { backdrop: 'static', keyboard: false });
+      activeMessageModal.show();
+    }
+
+    function hideModal() {
+      if (activeMessageModal) {
+        activeMessageModal.hide();
+      }
+    }
+  </script>
+</body>
+</html>
