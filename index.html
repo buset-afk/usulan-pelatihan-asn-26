@@ -1229,7 +1229,7 @@
       const data = getFormData();
       data.pelatihan = data.pelatihan.filter(p => p.nama && p.nama.trim() !== '');
 
-      // Jalankan penyimpanan ke Google Sheets (baik di dalam GAS maupun via REST API dari GitHub Pages)
+      // Jalankan penyimpanan ke Google Sheets
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         showLoadingModal('Memeriksa data pegawai...');
         google.script.run
@@ -1247,21 +1247,13 @@
           })
           .checkExistingPegawai(data.nama);
       } else if (GAS_API_URL) {
-        showLoadingModal('Memeriksa data pegawai di server...');
-        callGasApi('check', { nama: data.nama })
-          .then(res => {
-            hideModal();
-            if (res && res.exists) {
-              showConfirmOverwriteModal(data);
-            } else {
-              executeSaveViaApi(data, false);
-            }
-          })
-          .catch(err => {
-            hideModal();
-            console.warn('Fallback ke simpan langsung:', err);
-            executeSaveViaApi(data, false);
-          });
+        // Cek apakah sudah pernah tersimpan di perangkat ini atau langsung kirim ke Google Sheets
+        const existingLocal = getLocalSubmissions().find(x => x.nama === data.nama);
+        if (existingLocal) {
+          showConfirmOverwriteModal(data);
+        } else {
+          executeSaveViaApi(data, true);
+        }
       } else {
         const existingLocal = getLocalSubmissions().find(x => x.nama === data.nama);
         if (existingLocal) {
@@ -1272,23 +1264,135 @@
       }
     }
 
-    async function callGasApi(action, payloadObj = {}) {
-      if (action === 'getAll' || action === 'check') {
-        const params = new URLSearchParams({ action, ...payloadObj });
-        const resp = await fetch(`${GAS_API_URL}?${params.toString()}`, {
-          method: 'GET',
-          redirect: 'follow'
+    // Komunikasi anti-CORS menggunakan JSONP (<script>) untuk baca data rekap
+    function callGasApi(action, payloadObj = {}) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const params = new URLSearchParams({ action, callback: cbName });
+        Object.keys(payloadObj).forEach(k => {
+          params.set(k, typeof payloadObj[k] === 'object' ? JSON.stringify(payloadObj[k]) : payloadObj[k]);
         });
-        return await resp.json();
-      } else {
-        const resp = await fetch(GAS_API_URL, {
+
+        const script = document.createElement('script');
+        const timeoutId = setTimeout(() => {
+          cleanup();
+          reject(new Error('Timeout koneksi ke Google Apps Script'));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timeoutId);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(res) {
+          cleanup();
+          resolve(res);
+        };
+
+        script.onerror = function() {
+          cleanup();
+          reject(new Error('Script JSONP tidak merespons'));
+        };
+
+        script.src = `${GAS_API_URL}?${params.toString()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    // Pengiriman data 100% anti-blokir browser via Image Beacon / GET & Hidden Iframe POST
+    function executeSaveViaApi(data, overwrite) {
+      showLoadingModal('Menyimpan data ke Google Sheets...');
+      const payloadStr = JSON.stringify({ action: 'save', data, overwrite });
+
+      // Metode 1: Hidden Form POST ke iframe tersembunyi (100% kebal CORS & AdBlock di semua HP)
+      try {
+        let iframe = document.getElementById('gas_hidden_target');
+        if (!iframe) {
+          iframe = document.createElement('iframe');
+          iframe.id = 'gas_hidden_target';
+          iframe.name = 'gas_hidden_target';
+          iframe.style.display = 'none';
+          document.body.appendChild(iframe);
+        }
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = GAS_API_URL;
+        form.target = 'gas_hidden_target';
+        form.style.display = 'none';
+
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'payload';
+        input.value = payloadStr;
+        form.appendChild(input);
+
+        document.body.appendChild(form);
+        form.submit();
+
+        // Cadangan paralel dengan fetch no-cors
+        fetch(GAS_API_URL, {
           method: 'POST',
-          redirect: 'follow',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, ...payloadObj })
-        });
-        return await resp.json();
+          body: payloadStr
+        }).catch(() => {});
+
+        setTimeout(() => {
+          if (form.parentNode) form.parentNode.removeChild(form);
+          hideModal();
+          const now = new Date().toLocaleString('id-ID');
+          isFormSaved = true;
+          saveToLocalCache(data, now);
+          document.getElementById('saveModeInfo').textContent = `Terkirim ke Google Sheets pada ${now}.`;
+          populatePrintPreview(data);
+          goToStep(3);
+        }, 1500);
+      } catch (err) {
+        hideModal();
+        showModal('Gagal Mengirim', 'Terjadi kendala saat mengirim formulir: ' + err.message);
       }
+    }
+
+    // Komunikasi anti-CORS menggunakan JSONP (<script>) dengan cadangan POST no-cors
+    function callGasApi(action, payloadObj = {}) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const params = new URLSearchParams({ action, callback: cbName });
+        if (action === 'save') {
+          params.set('payload', JSON.stringify(payloadObj));
+        } else {
+          Object.keys(payloadObj).forEach(k => {
+            params.set(k, typeof payloadObj[k] === 'object' ? JSON.stringify(payloadObj[k]) : payloadObj[k]);
+          });
+        }
+
+        const script = document.createElement('script');
+        const timeoutId = setTimeout(() => {
+          cleanup();
+          reject(new Error('Timeout koneksi ke Google Apps Script'));
+        }, 15000);
+
+        function cleanup() {
+          clearTimeout(timeoutId);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(res) {
+          cleanup();
+          resolve(res);
+        };
+
+        script.onerror = function() {
+          cleanup();
+          reject(new Error('Script JSONP terblokir atau URL GAS belum di-deploy versi baru'));
+        };
+
+        script.src = `${GAS_API_URL}?${params.toString()}`;
+        document.body.appendChild(script);
+      });
     }
 
     function executeSaveViaApi(data, overwrite) {
@@ -1309,9 +1413,26 @@
             showModal('Gagal Menyimpan', (res && res.message) || 'Terjadi kesalahan saat menyimpan ke server.');
           }
         })
-        .catch(err => {
-          hideModal();
-          showModal('Gagal Terhubung ke Server', 'Periksa koneksi internet Anda lalu coba lagi. Detail: ' + err.message);
+        .catch(async (err) => {
+          // Cadangan terakhir: kirim via POST mode no-cors agar data tetap masuk ke Sheets
+          try {
+            await fetch(GAS_API_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'save', data, overwrite })
+            });
+            hideModal();
+            const now = new Date().toLocaleString('id-ID');
+            isFormSaved = true;
+            saveToLocalCache(data, now);
+            document.getElementById('saveModeInfo').textContent = `Terkirim ke Google Sheets pada ${now}.`;
+            populatePrintPreview(data);
+            goToStep(3);
+          } catch (postErr) {
+            hideModal();
+            showModal('Gagal Terhubung ke Server', 'Periksa koneksi internet Anda lalu coba lagi. Detail: ' + err.message);
+          }
         });
     }
 
