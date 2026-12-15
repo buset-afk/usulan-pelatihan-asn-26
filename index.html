@@ -396,7 +396,7 @@
           <i class="bi bi-check-circle-fill fs-4 text-success"></i>
           <div>
             <strong class="d-block">Data Berhasil Disimpan!</strong>
-            <small id="saveModeInfo">Tersimpan ke database sistem. Silakan cetak atau simpan sebagai PDF.</small>
+            <small id="saveModeInfo">Tersimpan ke Google Sheets. Silakan cetak atau simpan sebagai PDF.</small>
           </div>
         </div>
         <div class="d-flex gap-2">
@@ -767,6 +767,8 @@
 
     const STORAGE_KEY = 'smpn1_karanganyar_usulan_2026_v4';
     const LOCAL_DB_KEY = 'smpn1_karanganyar_db_submissions_2026';
+    // Endpoint Web App Google Apps Script Anda untuk akses langsung dari HP / Netlify / GitHub Pages
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyZx-OyHdFhLsWTzHzJSi42EzufOWKgfv8H4qgUPo_dC4IWcR46bmHdlhIZF5CcVQe0/exec';
 
     let pelatihanItems = [
       { id: 1, jenis: 'Pengembangan Kompetensi bagi Jabatan Fungsional', rumpun: 'Pendidikan (D)', nama: '', jalur: 'Klasikal', gap: '2', keterangan: '' }
@@ -828,10 +830,9 @@
       const selectEl = document.getElementById('selectNamaPegawai');
       selectEl.innerHTML = '<option value="">-- Pilih Nama Pegawai --</option>';
       
-      DAFTAR_PEGAWAI.forEach((nama, idx) => {
+      DAFTAR_PEGAWAI.forEach((nama) => {
         const opt = document.createElement('option');
         opt.value = nama;
-        // Memperjelas perbedaan MISWAN, S.Pd. dan MISWAN
         if (nama === 'MISWAN') {
           opt.textContent = 'MISWAN (Tanpa Gelar)';
         } else {
@@ -1118,7 +1119,6 @@
         `;
         container.appendChild(card);
 
-        // Inisialisasi TomSelect Pelatihan
         const selEl = document.getElementById(`selectPelatihan_${index}`);
         const opsiList = item.jenis === 'Pengembangan Kompetensi Teknis' ? PELATIHAN_TEKNIS : PELATIHAN_FUNGSIONAL;
         selEl.innerHTML = '<option value="">-- Pilih Nama Pelatihan --</option>';
@@ -1202,31 +1202,14 @@
           nama: p.nama,
           jalur: p.jalur,
           gap: p.gap,
-          keterangan: p.keterangan
+          keterangan: p.keterangan.trim()
         }))
       };
     }
 
     function validateStep1AndNext() {
-      const data = getFormData();
-      if (!data.nama) {
-        showModal('Perhatian', 'Silakan pilih atau isi <strong>Nama Lengkap Pegawai</strong> terlebih dahulu.');
-        return;
-      }
-      if (data.nip.length !== 18) {
-        showModal('NIP / NI PPPK Belum Lengkap', 'Pastikan <strong>NIP / NI PPPK</strong> berjumlah tepat <strong>18 digit angka</strong> tanpa spasi.');
-        return;
-      }
-      if (!data.status) {
-        showModal('Perhatian', 'Silakan pilih <strong>Status Kepegawaian (PNS / PPPK)</strong>.');
-        return;
-      }
-      if (!data.kategori) {
-        showModal('Perhatian', 'Silakan pilih <strong>Kategori Pegawai (Guru / Karyawan)</strong>.');
-        return;
-      }
-      if (!data.jabatan) {
-        showModal('Perhatian', 'Silakan isi <strong>Nama Jabatan</strong> Anda.');
+      if (!isStep1Complete()) {
+        showModal('Data Belum Lengkap', 'Pastikan Nama Pegawai, NIP 18 digit, Status, Kategori, dan Nama Jabatan sudah diisi dengan benar.');
         return;
       }
       goToStep(2);
@@ -1234,34 +1217,19 @@
 
     function validateStep2AndSubmit() {
       if (!isStep1Complete()) {
-        showModal('Identitas Belum Lengkap', 'Silakan lengkapi seluruh data pada <strong>Langkah 1 (Identitas)</strong> terlebih dahulu.');
+        showModal('Identitas Belum Lengkap', 'Silakan lengkapi data pada Langkah 1 terlebih dahulu.');
         goToStep(1);
+        return;
+      }
+      if (!isStep2Complete()) {
+        showModal('Usulan Pelatihan Belum Lengkap', 'Pastikan Nama Pelatihan, Jalur, Tingkat GAP, dan Keterangan/Catatan wajib diisi pada semua kartu usulan.');
         return;
       }
 
       const data = getFormData();
-      const hasEmptySlot = data.pelatihan.some(p => !p.nama || p.nama.trim() === '');
-      if (hasEmptySlot) {
-        showModal('Usulan Pelatihan Belum Dipilih', 'Pastikan setiap blok <strong>Usulan Pelatihan</strong> yang ditambahkan sudah dipilih nama pelatihannya (atau hapus blok usulan yang tidak terpakai).');
-        return;
-      }
+      data.pelatihan = data.pelatihan.filter(p => p.nama && p.nama.trim() !== '');
 
-      for (let i = 0; i < data.pelatihan.length; i++) {
-        if (!data.pelatihan[i].jalur) {
-          showModal('Jalur Belum Dipilih', `Silakan pilih jalur (Klasikal / Non Klasikal) untuk Usulan #${i + 1}.`);
-          return;
-        }
-        if (data.pelatihan[i].gap === '') {
-          showModal('GAP Belum Dipilih', `Silakan pilih Tingkat GAP (0 - 4) untuk Usulan #${i + 1}.`);
-          return;
-        }
-        if (!data.pelatihan[i].keterangan || data.pelatihan[i].keterangan.trim() === '') {
-          showModal('Keterangan Wajib Diisi', `Silakan isi <strong>Keterangan / Catatan Hasil Identifikasi</strong> untuk Usulan #${i + 1} terlebih dahulu.`);
-          return;
-        }
-      }
-
-      // Jalankan penyimpanan ke Google Sheets (jika di GAS) atau penyimpanan lokal
+      // Jalankan penyimpanan ke Google Sheets (baik di dalam GAS maupun via REST API dari GitHub Pages)
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         showLoadingModal('Memeriksa data pegawai...');
         google.script.run
@@ -1278,6 +1246,22 @@
             showModal('Gagal Terhubung', 'Terjadi kesalahan saat memeriksa data: ' + err.message);
           })
           .checkExistingPegawai(data.nama);
+      } else if (GAS_API_URL) {
+        showLoadingModal('Memeriksa data pegawai di server...');
+        callGasApi('check', { nama: data.nama })
+          .then(res => {
+            hideModal();
+            if (res && res.exists) {
+              showConfirmOverwriteModal(data);
+            } else {
+              executeSaveViaApi(data, false);
+            }
+          })
+          .catch(err => {
+            hideModal();
+            console.warn('Fallback ke simpan langsung:', err);
+            executeSaveViaApi(data, false);
+          });
       } else {
         const existingLocal = getLocalSubmissions().find(x => x.nama === data.nama);
         if (existingLocal) {
@@ -1286,6 +1270,49 @@
           executeSaveLocal(data);
         }
       }
+    }
+
+    async function callGasApi(action, payloadObj = {}) {
+      if (action === 'getAll' || action === 'check') {
+        const params = new URLSearchParams({ action, ...payloadObj });
+        const resp = await fetch(`${GAS_API_URL}?${params.toString()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        return await resp.json();
+      } else {
+        const resp = await fetch(GAS_API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, ...payloadObj })
+        });
+        return await resp.json();
+      }
+    }
+
+    function executeSaveViaApi(data, overwrite) {
+      showLoadingModal('Menyimpan data ke Google Sheets...');
+      callGasApi('save', { data, overwrite })
+        .then(res => {
+          hideModal();
+          if (res && res.status === 'SUCCESS') {
+            isFormSaved = true;
+            saveToLocalCache(data, res.timestamp);
+            document.getElementById('saveModeInfo').textContent = `Tersimpan di Google Sheets pada ${res.timestamp}.`;
+            populatePrintPreview(data);
+            goToStep(3);
+            loadAdminData();
+          } else if (res && res.status === 'DUPLICATE') {
+            showConfirmOverwriteModal(data);
+          } else {
+            showModal('Gagal Menyimpan', (res && res.message) || 'Terjadi kesalahan saat menyimpan ke server.');
+          }
+        })
+        .catch(err => {
+          hideModal();
+          showModal('Gagal Terhubung ke Server', 'Periksa koneksi internet Anda lalu coba lagi. Detail: ' + err.message);
+        });
     }
 
     function showConfirmOverwriteModal(data) {
@@ -1307,6 +1334,8 @@
         modal.hide();
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           executeSaveToGas(data, true);
+        } else if (GAS_API_URL) {
+          executeSaveViaApi(data, true);
         } else {
           executeSaveLocal(data);
         }
@@ -1320,7 +1349,6 @@
           hideModal();
           if (res.status === 'SUCCESS') {
             isFormSaved = true;
-            // Simpan juga salinan lokal sebagai cadangan instan
             saveToLocalCache(data, res.timestamp);
             document.getElementById('saveModeInfo').textContent = `Tersimpan di Google Sheets pada ${res.timestamp}.`;
             populatePrintPreview(data);
@@ -1496,7 +1524,7 @@
     }
 
     // =========================================================
-    // ADMIN DASHBOARD & MODAL KODE GAS
+    // ADMIN DASHBOARD
     // =========================================================
     function getLocalSubmissions() {
       try {
@@ -1528,11 +1556,12 @@
     }
 
     function loadAdminData() {
+      const tbody = document.getElementById('adminTableBody');
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Memuat data rekap terbaru...</td></tr>';
+      }
+
       if (typeof google !== 'undefined' && google.script && google.script.run) {
-        const tbody = document.getElementById('adminTableBody');
-        if (tbody) {
-          tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Memuat data rekap terbaru...</td></tr>';
-        }
         google.script.run
           .withSuccessHandler(list => {
             adminSubmissionsCache = Array.isArray(list) ? list : [];
@@ -1544,6 +1573,17 @@
             renderAdminTable();
           })
           .getAllSubmissions();
+      } else if (GAS_API_URL) {
+        callGasApi('getAll')
+          .then(res => {
+            adminSubmissionsCache = (res && Array.isArray(res.data)) ? res.data : [];
+            renderAdminTable();
+          })
+          .catch(err => {
+            console.error('Gagal mengambil rekap API:', err);
+            adminSubmissionsCache = getLocalSubmissions();
+            renderAdminTable();
+          });
       } else {
         adminSubmissionsCache = getLocalSubmissions();
         renderAdminTable();
